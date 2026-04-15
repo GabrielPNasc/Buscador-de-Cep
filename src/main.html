@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador do Cep</title>
+</head>
+<body>
+    <input type="text" id="cep" placeholder="Digite o CEP">
+    <button id="buscar" onclick="enviar()">Buscar</button>
+</body>
+</html>
+<script>
+    function enviar() {
+        const cep = document.getElementById("cep").value;
+
+        fetch("/cep", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ cep: cep })
+        });
+    }
+</script>
